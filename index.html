@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101d35"><meta name="description" content="نظام إدارة العمال والحضور والمرتبات - الهواري">
+<link rel="manifest" href="manifest.webmanifest"><link rel="stylesheet" href="styles.css">
+<title>الهواري | إدارة العمال والمرتبات</title>
+</head>
+<body>
+<div class="app-shell">
+  <header class="topbar">
+    <div class="brand"><div class="brand-mark">هـ</div><div><strong>الهواري</strong><small>إدارة العمال والمرتبات</small></div></div>
+    <button id="installBtn" class="btn btn-outline hidden">تثبيت التطبيق</button>
+  </header>
+  <nav class="nav" aria-label="التنقل">
+    <button class="nav-btn active" data-page="home">الرئيسية</button>
+    <button class="nav-btn" data-page="workers">العمال</button>
+    <button class="nav-btn" data-page="attendance">الحضور الأسبوعي</button>
+    <button class="nav-btn" data-page="reports">التقارير والأرشيف</button>
+    <button class="nav-btn" data-page="settings">الإعدادات</button>
+  </nav>
+  <main>
+    <section id="page-home" class="page active">
+      <div class="hero"><div><span class="eyebrow">نظام إدارة متكامل</span><h1>مرحباً بك في <span>الهواري</span></h1><p>تابع العمال والحضور والمستحقات من مكان واحد.</p></div><div class="hero-icon">هـ</div></div>
+      <div class="stats">
+        <article class="stat"><span>إجمالي العمال</span><strong id="statWorkers">0</strong></article>
+        <article class="stat"><span>حضور هذا الأسبوع</span><strong id="statPresent">0</strong></article>
+        <article class="stat"><span>ساعات إضافية</span><strong id="statOvertime">0</strong></article>
+        <article class="stat"><span>سلف مسجلة</span><strong id="statAdvances">0 ج.م</strong></article>
+      </div>
+      <div class="section-head"><div><h2>الوصول السريع</h2><p>اختر القسم الذي تريد العمل عليه</p></div></div>
+      <div class="quick-grid">
+        <button class="quick-card" data-go="workers"><span>👷</span><b>إضافة عامل</b><small>إنشاء ملف وصورة شخصية</small></button>
+        <button class="quick-card" data-go="attendance"><span>📅</span><b>تسجيل الحضور</b><small>حضور وغياب وسهر وسلف</small></button>
+        <button class="quick-card" data-go="reports"><span>🧾</span><b>كشف المرتبات</b><small>مراجعة وطباعة المستحقات</small></button>
+      </div>
+      <div class="notice"><b>خصوصية البيانات:</b> هذه النسخة التجريبية تحفظ البيانات على نفس الجهاز والمتصفح. لا تمسح بيانات التطبيق أو المتصفح قبل إعداد النسخ الاحتياطي/المزامنة.</div>
+    </section>
+
+    <section id="page-workers" class="page">
+      <div class="section-head"><div><h1>بيانات العمال</h1><p>ملفات شخصية وصور وسجل لكل عامل</p></div><button id="addWorkerBtn" class="btn btn-primary">＋ إضافة عامل</button></div>
+      <div class="toolbar"><input id="workerSearch" type="search" placeholder="ابحث بالاسم أو رقم الهاتف أو البطاقة"><span id="workerCount" class="muted"></span></div>
+      <div id="workersList" class="workers-grid"></div>
+      <div id="workerEmpty" class="empty">لا يوجد عمال حتى الآن. ابدأ بإضافة أول عامل.</div>
+    </section>
+
+    <section id="page-attendance" class="page">
+      <div class="section-head"><div><h1>الحضور الأسبوعي</h1><p>سجل الأيام والساعات والسلف لكل عامل</p></div></div>
+      <div class="panel week-panel"><label>بداية الأسبوع <input id="weekStart" type="date"></label><button id="loadWeekBtn" class="btn btn-primary">عرض الأسبوع</button><button id="saveWeekBtn" class="btn btn-dark">حفظ الأسبوع</button></div>
+      <div id="attendanceArea"></div>
+    </section>
+
+    <section id="page-reports" class="page">
+      <div class="section-head"><div><h1>التقارير والأرشيف</h1><p>الأسابيع السابقة وكشوف المستحقات</p></div></div>
+      <div class="panel"><h3>كشف أسبوع محدد</h3><div class="inline-fields"><label>بداية الأسبوع <input id="reportWeek" type="date"></label><button id="showReportBtn" class="btn btn-primary">عرض الكشف</button></div></div>
+      <div id="reportArea"></div>
+      <div class="panel archive-panel"><h3>الأسابيع المحفوظة</h3><div id="archiveList" class="archive-list"></div></div>
+      <div class="panel"><h3>ملف عامل وسجله السابق</h3><div class="inline-fields"><select id="historyWorker"><option value="">اختر العامل</option></select><button id="historyBtn" class="btn btn-outline">عرض السجل</button></div><div id="historyArea"></div></div>
+    </section>
+
+    <section id="page-settings" class="page">
+      <div class="section-head"><div><h1>الإعدادات</h1><p>ضبط الأجور ومعدلات السهر والنسخ الاحتياطي</p></div></div>
+      <div class="panel settings-grid">
+        <label>أجر ساعة سهر المساعد (جنيه)<input id="helperOT" type="number" min="0" value="75"></label>
+        <label>أجر ساعة سهر الفني (جنيه)<input id="techOT" type="number" min="0" value="100"></label>
+        <label>اسم الشركة<input id="companyName" value="الهواري"></label>
+        <button id="saveSettingsBtn" class="btn btn-primary">حفظ الإعدادات</button>
+      </div>
+      <div class="panel"><h3>النسخ الاحتياطي</h3><p class="muted">احفظ نسخة من بيانات العمال والحضور في ملف، ويمكن استعادتها على هذا التطبيق.</p><div class="inline-fields"><button id="exportBtn" class="btn btn-outline">تنزيل نسخة احتياطية</button><label class="btn btn-outline file-label">استعادة نسخة<input id="importFile" type="file" accept="application/json"></label></div></div>
+    </section>
+  </main>
+  <footer>AlHawary Payroll <span>نسخة أولية قابلة للتطوير</span></footer>
+</div>
+
+<dialog id="workerDialog" class="modal">
+<form id="workerForm" method="dialog">
+  <div class="modal-head"><h2 id="workerDialogTitle">إضافة عامل جديد</h2><button type="button" class="icon-btn" data-close="workerDialog">✕</button></div>
+  <input type="hidden" id="workerId">
+  <div class="photo-picker"><div id="photoPreview" class="avatar large">👤</div><label class="btn btn-outline">اختيار صورة العامل<input id="workerPhoto" type="file" accept="image/*" capture="user"></label></div>
+  <div class="form-grid">
+    <label>اسم العامل *<input id="workerName" required></label>
+    <label>رقم الهاتف<input id="workerPhone" inputmode="tel"></label>
+    <label>رقم البطاقة<input id="workerNational" inputmode="numeric"></label>
+    <label>الفئة<select id="workerCategory"><option value="مساعد">مساعد</option><option value="فني">فني</option><option value="أخرى">أخرى</option></select></label>
+    <label>الأجر اليومي (جنيه)<input id="workerRate" type="number" min="0" required></label>
+    <label>العنوان<input id="workerAddress"></label>
+    <label class="full">ملاحظات<textarea id="workerNotes" rows="2"></textarea></label>
+  </div>
+  <div class="modal-actions"><button type="button" class="btn btn-outline" data-close="workerDialog">إلغاء</button><button type="submit" class="btn btn-primary">حفظ بيانات العامل</button></div>
+</form>
+</dialog>
+<dialog id="workerDetailsDialog" class="modal"></dialog>
+<div id="toast" class="toast" role="status"></div>
+<script src="app.js"></script>
+</body></html>
